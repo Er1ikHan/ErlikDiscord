@@ -33,7 +33,7 @@ function PhoenixIcon({ width = 20, height = 20, className }: IconProps) {
 
 export default definePlugin({
     name: "PhoenixPatcher",
-    description: "Downloads, patches, and launches Discord Phoenix directly from Discord Settings (Windows).",
+    description: "ErlikDiscord — Downloads, patches, and launches Discord Phoenix directly from Discord Settings (Windows).",
     authors: [Devs.Ven],
     tags: ["Developers", "Utility"],
     enabledByDefault: true,
@@ -41,7 +41,7 @@ export default definePlugin({
 
     settingsAboutComponent: () => (
         <div style={{ lineHeight: 1.5 }}>
-            Discord Phoenix Patcher arayüzü Kullanıcı Ayarları içinde <strong>Deneyimler (Experiments)</strong> bölümünün
+            ErlikDiscord Phoenix Patcher arayüzü Kullanıcı Ayarları içinde <strong>Deneyimler (Experiments)</strong> bölümünün
             hemen altındaki <strong>Phoenix</strong> sekmesinde bulunur. (Deneyimler kapalıysa <strong>Vencord Settings</strong>{" "}
             bölümünün altında görünür.)
         </div>
@@ -52,7 +52,7 @@ export default definePlugin({
         SettingsPlugin.customEntries.push({
             key: ENTRY_KEY,
             title: "Phoenix",
-            panelTitle: "Discord Phoenix Patcher",
+            panelTitle: "ErlikDiscord — Discord Phoenix",
             Component: PhoenixTab,
             Icon: PhoenixIcon,
             placement: {

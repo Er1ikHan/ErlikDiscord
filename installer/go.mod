@@ -1,3 +1,3 @@
-module vencord-phoenix-installer
+module erlik-discord-installer
 
 go 1.24

@@ -1,84 +1,81 @@
-# Vencord Phoenix
+# ErlikDiscord
 
-**Vencord** ile **Discord Phoenix** (Rust masaüstü istemcisi) ve **Orijinal Temiz Discord** arasında **tek tıkla kurulum, patchleme ve geçiş** sağlayan Windows odaklı birleşik mod ve yönetici aracı.
+**ErlikDiscord**; [Vendicated/Vencord](https://github.com/Vendicated/Vencord) ile [Vendicated/DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher) projelerini Windows üzerinde tek bir yerleşik eklenti (`PhoenixPatcher`) ve tek dosyalık yöneticide (`ErlikDiscord.exe`) birleştirir.
 
-> **Upstream Temeller:** Bu proje [Vendicated/Vencord](https://github.com/Vendicated/Vencord) ve [Vendicated/DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher) projelerinin Windows masaüstü özelliklerini tek bir eklenti (`PhoenixPatcher`) ve tek dosyalık bir Windows yöneticisi (`VencordPhoenix.exe`) altında birleştirir.
+---
+
+## Önemli Teknik Not (Vencord ve Discord Phoenix)
+
+- **Standart Discord (Electron):** ErlikDiscord (`Vencord` + tüm eklentiler + `PhoenixPatcher`) burada çalışır.
+- **Discord Phoenix (`DiscordDevelopment.exe`):** Discord tarafından **Rust / GPUI** ile sıfırdan yazılmış tamamen farklı bir masaüstü istemcisidir (Electron/Chromium veya V8 içermez). Bu nedenle **Vencord JS eklentileri Phoenix içinde çalışmaz**; Phoenix'e geçildiğinde saf, hızlandırılmış Rust istemcisi (Experiments kilidi açık şekilde) çalışır.
+- İstediğiniz zaman **Phoenix Ayarları → Phoenix → Switch Back** üzerinden, **sağ alt sistem tepsisindeki (System Tray) ErlikDiscord simgesinden** veya **`ErlikDiscord.exe`** içinden tek tıkla ErlikDiscord'a (Vencord) ya da %100 temiz Orijinal Discord'a geri dönebilirsiniz.
 
 ---
 
 ## Özellikler
 
-- **Tek `.exe` ile Kurulum & Geri Alma (`VencordPhoenix.exe`):**
-  - Bağımsız, kurulum gerektirmeyen Windows uygulaması (`go build -trimpath`, sıfır harici bağımlılık).
-  - Derlenmiş Vencord paketini kendi içine gömülü taşır; tek tıkla Discord'a kurar.
-  - Tek tıkla Discord'u `%100` temiz orijinal haline (`_app.asar` → `app.asar`) geri çevirir.
+- **Tek Dosyalık Yönetici (`ErlikDiscord.exe`):**
+  - Bağımsız, kurulumsuz Windows uygulaması (`go build -trimpath`, sıfır harici bağımlılık).
+  - Derlenmiş Vencord paketini gömülü taşır; tek tıkla Discord'a kurar.
+  - Tek tıkla Discord'u `%100` temiz orijinal haline (`_app.asar` → `app.asar`) döndürür.
 - **Vencord İçinde Yerleşik `PhoenixPatcher` Eklentisi:**
-  - Discord içinde **Kullanıcı Ayarları → Deneyimler (Experiments) → Phoenix** sekmesi altında görünür (Deneyimler kapalıysa **Vencord Settings** altında açılır).
-  - Resmi Discord CDN'den en güncel Windows Phoenix (`x64` / `ARM64`) sürümünü indirir, SHA-256 doğrular, hesap erişim kapısını ve (isteğe bağlı) **Experiments** ayarlarını patchler.
-  - Tek tıkla **"Phoenix'i Kur ve Başlat"**, **"Güncelle"**, **"Orijinal Temiz Discord'a Geç"** ve **"Yönetici (.exe) Aç"** aksiyonları sunar.
+  - **Kullanıcı Ayarları → Deneyimler (Experiments) → Phoenix** sekmesi altında açılır (Deneyimler kapalıysa **Vencord Settings** altında görünür).
+  - Resmi Discord CDN'den en güncel Windows Phoenix (`x64` / `ARM64`) paketini indirir, SHA-256 doğrular, hesap kapısını ve (isteğe bağlı) **Experiments** ayarlarını patchler.
   - Gelişmiş araçlar: Taşınabilir Patched `.zip` dışa aktarma, offline yerel `full.distro` patchleme, mevcut `.exe` Experiments patchleme (`.bak` yedeği ile).
-- **Phoenix Hızlı Geçiş Çubuğu & Sistem Tepsisi (`--switcher`):**
-  - Discord Phoenix açıldığında üstte sürüklenebilir, gizlenebilir (System Tray) kompakt bir geçiş çubuğu açılır:
-    - **Vencord'a Geç:** Phoenix'i kapatıp Vencord'lu Discord'u başlatır.
-    - **Orijinal Discord:** Phoenix'i kapatıp Vencord enjeksiyonunu temizleyerek saf orijinal Discord'u açar.
-    - **Yönetici:** Tam yönetici penceresini açar.
-  - Phoenix kapatıldığında geçiş çubuğu otomatik olarak kapanır.
+- **Phoenix'ten Sorunsuz Geri Geçiş:**
+  - **Ayarlar İçinden (`Switch Back`):** Phoenix başlatılırken `DISCORD_LAUNCHER_PATH` protokolü ile `ErlikDiscord.exe` bağlanır; Phoenix içinde Ayarlar → Phoenix → **Switch Back** yaptığınızda karşınıza tek tıkla **"ErlikDiscord (Vencord)'a Geç"** / **"Orijinal Temiz Discord'a Geç"** seçimi gelir.
+  - **Sistem Tepsisi (`--tray`):** Üstte ekranı kaplayan yüzen çubuk olmadan, sağ alt sistem tepsisinden tek tıkla geçiş yapmanızı sağlar.
 
 ---
 
-## Hızlı Başlangıç (Son Kullanıcılar İçin)
+## Hızlı Başlangıç
 
-1. [Releases](../../releases) sayfasından **`VencordPhoenix.exe`** dosyasını indirin.
-2. Çalıştırın ve **"Vencord + Phoenix Patcher Kur / Güncelle"** butonuna tıklayın.
-   - Bu işlem Vencord çekirdek dosyalarını `%APPDATA%\VencordPhoenixCore\` klasörüne çıkarır, Discord'u enjekte eder ve otomatik başlatır.
-3. Discord açıldığında **Kullanıcı Ayarları → Deneyimler → Phoenix** sekmesine gidin ve **"Phoenix'i Kur ve Başlat"** butonuna basın.
-4. Phoenix açıldığında üstteki geçiş çubuğundan veya sistem tepsisi simgesinden istediğiniz an **Vencord'a** ya da **Orijinal Temiz Discord'a** dönebilirsiniz.
+1. [Releases](../../releases) sayfasından **`ErlikDiscord.exe`** dosyasını indirin.
+2. Çalıştırın ve **"ErlikDiscord (Vencord + Phoenix) Kur / Güncelle"** butonuna tıklayın.
+   - Çekirdek dosyalar `%APPDATA%\ErlikDiscordCore\` klasörüne çıkarılır ve Discord otomatik açılır.
+3. Discord içinde **Kullanıcı Ayarları → Deneyimler → Phoenix** sekmesinden **"Phoenix'i Kur ve Başlat"** diyerek Phoenix'e geçin.
+4. Geri dönmek için Phoenix içinde **Ayarlar → Phoenix → Switch Back** kullanın, sağ alt sistem tepsisindeki **ErlikDiscord** simgesine tıklayın veya **`ErlikDiscord.exe`** dosyasını açın.
 
 ### Tek Tıkla Orijinal Temiz Discord'a Dönme
 
-- **Yönetici Penceresi ile:** `VencordPhoenix.exe` uygulamasını açın → **"Orijinal Temiz Discord'a Çevir (Tek Tık)"** butonuna tıklayın. (İsterseniz indirilen `%LOCALAPPDATA%\VencordPhoenix` klasörünü de aynı anda silebilirsiniz.)
-- **Vencord İçinden:** **Ayarlar → Deneyimler → Phoenix → "Orijinal Temiz Discord'a Geç"** butonuna tıklayın.
-- **Phoenix İçinden:** Üstteki hızlı geçiş çubuğundan **"Orijinal Discord"** butonuna tıklayın.
+- `ErlikDiscord.exe` → **"Orijinal Temiz Discord'a Çevir (Tek Tık)"**
+- veya Vencord içinde **Ayarlar → Deneyimler → Phoenix → "Orijinal Temiz Discord'a Geç"**
 
 ---
 
-## Komut Satırı Parametreleri (`VencordPhoenix.exe`)
+## Komut Satırı Parametreleri (`ErlikDiscord.exe`)
 
 | Parametre | Açıklama |
 | --- | --- |
-| *(parametresiz)* | Yönetici GUI penceresini açar |
-| `--install` | Vencord-Phoenix'i Discord'a kurar ve Discord'u başlatır |
-| `--restore` | Discord'u temiz orijinal haline döndürür ve başlatır |
-| `--restore-all` | Discord'u temizler ve `%LOCALAPPDATA%\VencordPhoenix` klasörünü de siler |
-| `--launch-vencord` | Phoenix'i kapatıp Vencord'lu Discord'u başlatır |
+| *(parametresiz)* | ErlikDiscord Yönetici penceresini açar |
+| `--install` | ErlikDiscord'u Discord'a kurar ve başlatır |
+| `--restore` | Discord'u orijinal temiz haline döndürür ve başlatır |
+| `--restore-all` | Discord'u temizler ve indirilen Phoenix klasörünü de siler |
+| `--launch-vencord` | Phoenix'i kapatıp ErlikDiscord (Vencord)'u başlatır |
 | `--launch-clean` | Temiz orijinal Discord'u başlatır |
-| `--launch-phoenix` | Kurulu Discord Phoenix'i hızlı geçiş çubuğuyla başlatır |
-| `--switcher` | Yalnızca yüzen geçiş çubuğunu ve sistem tepsisini başlatır |
+| `--launch-phoenix` | Kurulu Discord Phoenix'i başlatır |
+| `--tray` | Sistem tepsisi hızlı geçiş yardımcısını başlatır |
+| `--distribution=app` | Phoenix içinden "Switch Back" tetiklendiğinde geçiş penceresini açar |
 | `--no-launch` | `--install` / `--restore` sonrası Discord'u otomatik başlatmaz |
 
 ---
 
-## Kaynaktan Derleme (Geliştiriciler İçin)
+## Kaynaktan Derleme
 
 ### Gereksinimler
 - **Node.js** 22+ ve **Corepack (`pnpm`)**
-- **Go** 1.24+ (Windows `.exe` derlemesi için)
-
-### Adımlar
+- **Go** 1.24+
 
 ```powershell
-# 1. Bağımlılıkları kurun
 corepack pnpm install
-
-# 2. TypeScript + Desktop bundle + VencordPhoenix.exe derleyin
 .\scripts\buildRelease.ps1
 ```
 
-Derleme sonunda tek dosyalık çalıştırılabilir uygulama `release\VencordPhoenix.exe` konumunda oluşturulur (kaynak haritası `.map` dosyaları veya yerel makine yolları `.exe` içine gömülmez).
+Çıktı: `release\ErlikDiscord.exe` (kaynak haritası `.map` dosyaları ve yerel makine yolları `.exe` içine gömülmez).
 
 ---
 
 ## Lisans ve Üçüncü Taraf Bildirimleri
 
-- Bu depo kökünde [MIT License](LICENSE) ile paylaşılmaktadır.
-- İçerdiği upstream kodların lisansları (`GPL-3.0-or-later` ve `ISC`) [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasında belirtilmiştir.
+- Kök depo [MIT License](LICENSE) ile lisanslanmıştır.
+- İçerdiği upstream kodların lisansları (`GPL-3.0-or-later` ve `ISC`) [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasında yer alır.

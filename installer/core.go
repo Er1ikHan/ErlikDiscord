@@ -17,10 +17,15 @@ import (
 )
 
 const (
-	coreFolderName    = "VencordPhoenixCore"
-	phoenixFolderName = "VencordPhoenix"
-	companionExeName  = "VencordPhoenix.exe"
+	coreFolderName          = "ErlikDiscordCore"
+	legacyCoreFolderName    = "VencordPhoenixCore"
+	phoenixFolderName       = "ErlikDiscordPhoenix"
+	legacyPhoenixFolderName = "VencordPhoenix"
+	companionExeName        = "ErlikDiscord.exe"
 )
+
+// Required by Discord Phoenix's DISCORD_LAUNCHER_PATH capability handshake
+var discordLauncherCapabilityMarker = "discord-launcher-capability-version=2;"
 
 var embeddedPayloadNames = []string{
 	"patcher.js",
@@ -56,13 +61,30 @@ func getCoreDir() string {
 	return filepath.Join(appData, coreFolderName)
 }
 
+func getLegacyCoreDir() string {
+	appData := os.Getenv("APPDATA")
+	if appData == "" {
+		home, _ := os.UserHomeDir()
+		appData = filepath.Join(home, "AppData", "Roaming")
+	}
+	return filepath.Join(appData, legacyCoreFolderName)
+}
+
 func getPhoenixDir() string {
 	localAppData := os.Getenv("LOCALAPPDATA")
 	if localAppData == "" {
 		home, _ := os.UserHomeDir()
 		localAppData = filepath.Join(home, "AppData", "Local")
 	}
-	return filepath.Join(localAppData, phoenixFolderName)
+	primary := filepath.Join(localAppData, phoenixFolderName)
+	legacy := filepath.Join(localAppData, legacyPhoenixFolderName)
+	if _, err := os.Stat(primary); err == nil {
+		return primary
+	}
+	if _, err := os.Stat(legacy); err == nil {
+		return legacy
+	}
+	return primary
 }
 
 func findDiscordRoots() []struct {
@@ -342,6 +364,12 @@ func InstallVencord(launchAfter bool) error {
 
 	_ = copySelfTo(filepath.Join(coreDir, companionExeName))
 
+	// Clean up legacy VencordPhoenixCore payload files if present
+	legacyDir := getLegacyCoreDir()
+	for _, name := range embeddedPayloadNames {
+		_ = os.Remove(filepath.Join(legacyDir, name))
+	}
+
 	patcherPath := filepath.Join(coreDir, "patcher.js")
 	asarBytes, err := buildVencordAsar(patcherPath)
 	if err != nil {
@@ -404,9 +432,17 @@ func RestoreCleanDiscord(removePhoenix bool, launchAfter bool) error {
 	for _, name := range embeddedPayloadNames {
 		_ = os.Remove(filepath.Join(coreDir, name))
 	}
+	legacyDir := getLegacyCoreDir()
+	for _, name := range embeddedPayloadNames {
+		_ = os.Remove(filepath.Join(legacyDir, name))
+	}
 
 	if removePhoenix {
-		_ = os.RemoveAll(getPhoenixDir())
+		localAppData := os.Getenv("LOCALAPPDATA")
+		if localAppData != "" {
+			_ = os.RemoveAll(filepath.Join(localAppData, phoenixFolderName))
+			_ = os.RemoveAll(filepath.Join(localAppData, legacyPhoenixFolderName))
+		}
 	}
 
 	if launchAfter {
@@ -429,7 +465,7 @@ func LaunchVencordDiscord() error {
 	return launchStandardDiscord(roots[0].Dir)
 }
 
-func LaunchPhoenixWithSwitcher(closeDiscord bool) error {
+func LaunchPhoenixWithTray(closeDiscord bool) error {
 	pDir, pExe, _ := findPhoenixExe()
 	if pExe == "" {
 		return errors.New("Phoenix henüz kurulmamış. Önce Vencord > Ayarlar > Deneyimler > Phoenix sekmesinden Phoenix'i kurun")
@@ -439,21 +475,27 @@ func LaunchPhoenixWithSwitcher(closeDiscord bool) error {
 		killProcessAndWait("Discord.exe")
 	}
 
+	companionPath := filepath.Join(getCoreDir(), companionExeName)
+	if _, err := os.Stat(companionPath); err != nil {
+		if self, sErr := os.Executable(); sErr == nil {
+			companionPath = self
+		}
+	}
+
 	cmd := exec.Command(pExe)
 	cmd.Dir = pDir
+	cmd.Env = append(
+		os.Environ(),
+		"DISCORD_LAUNCHER_PATH="+companionPath,
+		fmt.Sprintf("DISCORD_LAUNCHER_INVOKED_AT_MS=%d", time.Now().UnixMilli()),
+	)
 	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x00000008}
 	if err := cmd.Start(); err != nil {
 		return err
 	}
 
-	exePath := filepath.Join(getCoreDir(), companionExeName)
-	if _, err := os.Stat(exePath); err != nil {
-		if self, sErr := os.Executable(); sErr == nil {
-			exePath = self
-		}
-	}
-	sw := exec.Command(exePath, "--switcher")
-	sw.Dir = filepath.Dir(exePath)
+	sw := exec.Command(companionPath, "--tray")
+	sw.Dir = filepath.Dir(companionPath)
 	sw.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x00000008}
 	_ = sw.Start()
 	return nil

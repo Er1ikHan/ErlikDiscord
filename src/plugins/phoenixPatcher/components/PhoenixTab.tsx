@@ -174,7 +174,7 @@ function PhoenixTabContent() {
     const handleSwitchToCleanDiscord = async () => {
         const confirmed = await Alerts.confirm({
             title: "Orijinal Temiz Discord'a Geç",
-            body: "Discord kapatılacak, Vencord enjeksiyonu kaldırılarak orijinal temiz Discord istemcisi başlatılacak. İstediğiniz zaman VencordPhoenix.exe ile tek tıkla geri dönebilirsiniz. Devam edilsin mi?",
+            body: "Discord kapatılacak, ErlikDiscord (Vencord) enjeksiyonu kaldırılarak orijinal temiz Discord istemcisi başlatılacak. İstediğiniz zaman ErlikDiscord.exe ile tek tıkla geri dönebilirsiniz. Devam edilsin mi?",
             confirmText: "Temiz Discord'u Başlat",
             cancelText: "Vazgeç",
         });
@@ -306,9 +306,9 @@ function PhoenixTabContent() {
             <Card className={Margins.bottom16}>
                 <div className={classes("vc-phoenix-header-row", Margins.bottom16)}>
                     <div>
-                        <Heading tag="h3">Discord Phoenix Patcher (Windows)</Heading>
+                        <Heading tag="h3">ErlikDiscord — Discord Phoenix (Windows)</Heading>
                         <Paragraph size="sm" style={{ color: "var(--text-muted)" }}>
-                            Resmi Discord Phoenix (Rust) istemcisini indirir, erişim kapısını kaldırır ve tek tıkla başlatır.
+                            Resmi Discord Phoenix (Rust/GPUI) istemcisini indirir, erişim kapısını kaldırır ve tek tıkla başlatır.
                         </Paragraph>
                     </div>
                     <span className={classes("vc-phoenix-badge", status?.installed ? "vc-phoenix-badge-success" : "vc-phoenix-badge-warn")}>
@@ -382,11 +382,20 @@ function PhoenixTabContent() {
                                 Orijinal Temiz Discord'a Geç
                             </Button>
                             <Button variant="secondary" onClick={handleOpenManager}>
-                                Yönetici (.exe) Aç
+                                ErlikDiscord Yöneticisi (.exe) Aç
                             </Button>
                         </>
                     )}
                 </Flex>
+
+                <Card variant="info" className={Margins.top16}>
+                    <Paragraph size="sm">
+                        Not: Discord Phoenix tamamen Rust/GPUI ile yazılmış ayrı bir istemcidir (Electron/Chromium kullanmaz);
+                        bu nedenle Vencord eklentileri yalnızca standart ErlikDiscord (Electron) tarafında çalışır.
+                        Phoenix açıkken Ayarlar → Phoenix → <strong>Switch Back</strong> veya sağ alt sistem tepsisindeki{" "}
+                        <strong>ErlikDiscord</strong> simgesinden tek tıkla Vencord veya Orijinal Discord'a geri dönebilirsiniz.
+                    </Paragraph>
+                </Card>
             </Card>
 
             {(job?.active || job?.error || job?.done || (job?.warnings.length ?? 0) > 0) && (
@@ -432,7 +441,7 @@ function PhoenixTabContent() {
                 <div className={Margins.bottom16}>
                     <Paragraph size="sm" weight="medium" className={Margins.bottom8}>Kurulum Klasörü</Paragraph>
                     <div className="vc-phoenix-path-row">
-                        <div className="vc-phoenix-path-box">{effectiveInstallDir || "%LOCALAPPDATA%\\VencordPhoenix"}</div>
+                        <div className="vc-phoenix-path-box">{effectiveInstallDir || "%LOCALAPPDATA%\\ErlikDiscordPhoenix"}</div>
                         <Button size="small" variant="secondary" disabled={busy} onClick={handlePickInstallDir}>
                             Klasör Seç…
                         </Button>
@@ -475,8 +484,8 @@ function PhoenixTabContent() {
                 />
 
                 <FormSwitch
-                    title="Phoenix hızlı geçiş çubuğunu göster"
-                    description="Phoenix başlatıldığında Vencord ve Orijinal Discord'a tek tıkla dönmenizi sağlayan küçük geçiş çubuğunu açar."
+                    title="Phoenix açıldığında sistem tepsisinde hızlı geçiş simgesi göster"
+                    description="Üstte yüzen çubuk açmadan, sağ alt sistem tepsisinden tek tıkla ErlikDiscord (Vencord) veya Orijinal Discord'a dönmenizi sağlar."
                     value={settings.showPhoenixSwitcher}
                     onChange={v => phoenixSettings.store.showPhoenixSwitcher = v}
                     hideBorder

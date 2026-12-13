@@ -21,52 +21,44 @@ var (
 	procProcess32NextW           = kernel32.NewProc("Process32NextW")
 	procCloseHandle              = kernel32.NewProc("CloseHandle")
 
-	procRegisterClassExW   = user32.NewProc("RegisterClassExW")
-	procCreateWindowExW    = user32.NewProc("CreateWindowExW")
-	procShowWindow         = user32.NewProc("ShowWindow")
-	procUpdateWindow       = user32.NewProc("UpdateWindow")
-	procGetMessageW        = user32.NewProc("GetMessageW")
-	procTranslateMessage   = user32.NewProc("TranslateMessage")
-	procDispatchMessageW   = user32.NewProc("DispatchMessageW")
-	procPostQuitMessage    = user32.NewProc("PostQuitMessage")
-	procDefWindowProcW     = user32.NewProc("DefWindowProcW")
-	procLoadCursorW        = user32.NewProc("LoadCursorW")
-	procLoadIconW          = user32.NewProc("LoadIconW")
-	procGetSystemMetrics   = user32.NewProc("GetSystemMetrics")
-	procSetWindowTextW     = user32.NewProc("SetWindowTextW")
-	procEnableWindow       = user32.NewProc("EnableWindow")
-	procInvalidateRect     = user32.NewProc("InvalidateRect")
-	procPostMessageW       = user32.NewProc("PostMessageW")
-	procSendMessageW       = user32.NewProc("SendMessageW")
-	procBeginPaint         = user32.NewProc("BeginPaint")
-	procEndPaint           = user32.NewProc("EndPaint")
-	procFillRect           = user32.NewProc("FillRect")
-	procFrameRect          = user32.NewProc("FrameRect")
-	procDrawTextW          = user32.NewProc("DrawTextW")
-	procSetTimer           = user32.NewProc("SetTimer")
-	procKillTimer          = user32.NewProc("KillTimer")
-	procReleaseCapture     = user32.NewProc("ReleaseCapture")
-	procGetCursorPos       = user32.NewProc("GetCursorPos")
-	procScreenToClient     = user32.NewProc("ScreenToClient")
-	procGetWindowRect      = user32.NewProc("GetWindowRect")
+	procRegisterClassExW    = user32.NewProc("RegisterClassExW")
+	procCreateWindowExW     = user32.NewProc("CreateWindowExW")
+	procShowWindow          = user32.NewProc("ShowWindow")
+	procUpdateWindow        = user32.NewProc("UpdateWindow")
+	procGetMessageW         = user32.NewProc("GetMessageW")
+	procTranslateMessage    = user32.NewProc("TranslateMessage")
+	procDispatchMessageW    = user32.NewProc("DispatchMessageW")
+	procPostQuitMessage     = user32.NewProc("PostQuitMessage")
+	procDefWindowProcW      = user32.NewProc("DefWindowProcW")
+	procLoadCursorW         = user32.NewProc("LoadCursorW")
+	procLoadIconW           = user32.NewProc("LoadIconW")
+	procGetSystemMetrics    = user32.NewProc("GetSystemMetrics")
+	procSetWindowTextW      = user32.NewProc("SetWindowTextW")
+	procEnableWindow        = user32.NewProc("EnableWindow")
+	procPostMessageW        = user32.NewProc("PostMessageW")
+	procSendMessageW        = user32.NewProc("SendMessageW")
+	procBeginPaint          = user32.NewProc("BeginPaint")
+	procEndPaint            = user32.NewProc("EndPaint")
+	procFillRect            = user32.NewProc("FillRect")
+	procFrameRect           = user32.NewProc("FrameRect")
+	procDrawTextW           = user32.NewProc("DrawTextW")
+	procGetCursorPos        = user32.NewProc("GetCursorPos")
 	procSetForegroundWindow = user32.NewProc("SetForegroundWindow")
-	procCreatePopupMenu    = user32.NewProc("CreatePopupMenu")
-	procAppendMenuW        = user32.NewProc("AppendMenuW")
-	procTrackPopupMenu     = user32.NewProc("TrackPopupMenu")
-	procDestroyMenu        = user32.NewProc("DestroyMenu")
-	procDestroyWindow      = user32.NewProc("DestroyWindow")
-	procIsWindowVisible    = user32.NewProc("IsWindowVisible")
-	procMessageBoxW        = user32.NewProc("MessageBoxW")
+	procCreatePopupMenu     = user32.NewProc("CreatePopupMenu")
+	procAppendMenuW         = user32.NewProc("AppendMenuW")
+	procTrackPopupMenu      = user32.NewProc("TrackPopupMenu")
+	procDestroyMenu         = user32.NewProc("DestroyMenu")
+	procDestroyWindow       = user32.NewProc("DestroyWindow")
+	procMessageBoxW         = user32.NewProc("MessageBoxW")
 
-	procCreateSolidBrush   = gdi32.NewProc("CreateSolidBrush")
-	procCreatePen          = gdi32.NewProc("CreatePen")
-	procSelectObject       = gdi32.NewProc("SelectObject")
-	procDeleteObject       = gdi32.NewProc("DeleteObject")
-	procRoundRect          = gdi32.NewProc("RoundRect")
-	procSetBkMode          = gdi32.NewProc("SetBkMode")
-	procSetTextColor       = gdi32.NewProc("SetTextColor")
-	procSetBkColor         = gdi32.NewProc("SetBkColor")
-	procCreateFontW        = gdi32.NewProc("CreateFontW")
+	procCreateSolidBrush = gdi32.NewProc("CreateSolidBrush")
+	procCreatePen        = gdi32.NewProc("CreatePen")
+	procSelectObject     = gdi32.NewProc("SelectObject")
+	procDeleteObject     = gdi32.NewProc("DeleteObject")
+	procRoundRect        = gdi32.NewProc("RoundRect")
+	procSetBkMode        = gdi32.NewProc("SetBkMode")
+	procSetTextColor     = gdi32.NewProc("SetTextColor")
+	procCreateFontW      = gdi32.NewProc("CreateFontW")
 
 	procDwmSetWindowAttribute = dwmapi.NewProc("DwmSetWindowAttribute")
 	procShellNotifyIconW      = shell32.NewProc("Shell_NotifyIconW")
@@ -76,70 +68,61 @@ const (
 	th32csSnapProcess = 0x00000002
 	errorAlreadyExist = 183
 
-	wsOverlapped   = 0x00000000
-	wsCaption      = 0x00C00000
-	wsSysMenu      = 0x00080000
-	wsMinimizeBox  = 0x00020000
-	wsPopup        = 0x80000000
-	wsVisible      = 0x10000000
-	wsChild        = 0x40000000
-	wsTabStop      = 0x00010000
-	wsExTopmost    = 0x00000008
-	wsExToolWindow = 0x00000080
+	wsOverlapped  = 0x00000000
+	wsCaption     = 0x00C00000
+	wsSysMenu     = 0x00080000
+	wsMinimizeBox = 0x00020000
+	wsPopup       = 0x80000000
+	wsVisible     = 0x10000000
+	wsChild       = 0x40000000
+	wsTabStop     = 0x00010000
 
 	bsOwnerDraw    = 0x0000000B
 	bsAutoCheckBox = 0x00000003
 	bmGetCheck     = 0x00F0
-	bmSetCheck     = 0x00F1
 	bstChecked     = 1
 
 	wmDestroy      = 0x0002
 	wmPaint        = 0x000F
+	wmClose        = 0x0010
 	wmSetFont      = 0x0030
 	wmDrawItem     = 0x002B
 	wmCommand      = 0x0111
-	wmTimer        = 0x0113
-	wmLButtonDown  = 0x0201
-	wmLButtonUp    = 0x0202
-	wmRButtonUp    = 0x0205
 	wmCtlColorStat = 0x0138
 	wmCtlColorBtn  = 0x0135
-	wmSysCommand   = 0x0112
+	wmLButtonUp    = 0x0202
+	wmRButtonUp    = 0x0205
 	wmApp          = 0x8000
 	wmTrayCallback = wmApp + 1
 	wmJobDone      = wmApp + 2
+	wmCloseApp     = wmApp + 3
 
-	scMove         = 0xF012
-	htCaption      = 2
-	wmNCLButtonDn  = 0x00A1
+	hwndMessage = ^uintptr(2) // (HWND)-3
 
-	swShow         = 5
-	swHide         = 0
-	swRestore      = 9
+	swShow = 5
 
-	smCxScreen     = 0
-	smCyScreen     = 1
+	smCxScreen = 0
+	smCyScreen = 1
 
 	idcArrow       = 32512
 	idiApplication = 32512
 
-	dtCenter       = 0x00000001
-	dtVCenter      = 0x00000004
-	dtSingleLine   = 0x00000020
-	dtLeft         = 0x00000000
-	dtWordBreak    = 0x00000010
+	dtCenter     = 0x00000001
+	dtVCenter    = 0x00000004
+	dtSingleLine = 0x00000020
+	dtLeft       = 0x00000000
 
-	odsSelected    = 0x0001
-	odsDisabled    = 0x0004
+	odsSelected = 0x0001
+	odsDisabled = 0x0004
 
-	transparentBk  = 1
-	psSolid        = 0
+	transparentBk = 1
+	psSolid       = 0
 
-	nimAdd         = 0x00000000
-	nimDelete      = 0x00000002
-	nifMessage     = 0x00000001
-	nifIcon        = 0x00000002
-	nifTip         = 0x00000004
+	nimAdd     = 0x00000000
+	nimDelete  = 0x00000002
+	nifMessage = 0x00000001
+	nifIcon    = 0x00000002
+	nifTip     = 0x00000004
 
 	mfString       = 0x00000000
 	mfSeparator    = 0x00000800
@@ -252,7 +235,7 @@ func enableDarkWindow(hwnd uintptr, rounded bool) {
 	dark := int32(1)
 	procDwmSetWindowAttribute.Call(hwnd, 20, uintptr(unsafe.Pointer(&dark)), 4)
 	if rounded {
-		pref := int32(2) // DWMWCP_ROUND
+		pref := int32(2)
 		procDwmSetWindowAttribute.Call(hwnd, 33, uintptr(unsafe.Pointer(&pref)), 4)
 	}
 }

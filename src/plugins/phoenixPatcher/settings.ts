@@ -10,7 +10,7 @@ import { OptionType } from "@utils/types";
 export const phoenixSettings = definePluginSettings({
     installDir: {
         type: OptionType.STRING,
-        description: "Phoenix kurulum klasörü (boş bırakılırsa %LOCALAPPDATA%\\VencordPhoenix kullanılır)",
+        description: "Phoenix kurulum klasörü (boş bırakılırsa %LOCALAPPDATA%\\ErlikDiscordPhoenix kullanılır)",
         default: "",
     },
     arch: {
@@ -34,7 +34,7 @@ export const phoenixSettings = definePluginSettings({
     },
     showPhoenixSwitcher: {
         type: OptionType.BOOLEAN,
-        description: "Phoenix açıldığında Vencord / Orijinal Discord hızlı geçiş çubuğunu göster",
+        description: "Phoenix açıldığında sistem tepsisinde (System Tray) Vencord / Orijinal Discord hızlı geçiş simgesini göster",
         default: true,
     },
 });

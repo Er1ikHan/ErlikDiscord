@@ -64,7 +64,11 @@ function getDefaultArch(): WindowsArch {
 
 function getDefaultInstallDir(): string {
     const localAppData = process.env.LOCALAPPDATA || app.getPath("appData");
-    return join(localAppData, "VencordPhoenix");
+    const primary = join(localAppData, "ErlikDiscordPhoenix");
+    const legacy = join(localAppData, "VencordPhoenix");
+    if (existsSync(primary)) return primary;
+    if (existsSync(legacy)) return legacy;
+    return primary;
 }
 
 function resolveInstallDir(input?: string): string {
@@ -505,9 +509,10 @@ async function runExportZipJob(opts: StartExportZipOptions, jobId: string, signa
 function findCompanionExe(installDir?: string): string | null {
     const appData = process.env.APPDATA || app.getPath("appData");
     const candidates = [
+        join(appData, "ErlikDiscordCore", "ErlikDiscord.exe"),
         join(appData, "VencordPhoenixCore", "VencordPhoenix.exe"),
-        installDir ? join(installDir, "VencordPhoenix.exe") : "",
-        join(dirname(process.execPath), "VencordPhoenix.exe"),
+        installDir ? join(installDir, "ErlikDiscord.exe") : "",
+        join(dirname(process.execPath), "ErlikDiscord.exe"),
     ].filter(Boolean);
 
     for (const candidate of candidates) {
@@ -517,23 +522,30 @@ function findCompanionExe(installDir?: string): string | null {
 }
 
 function spawnDetachedPhoenix(exePath: string, installDir: string, closeDiscord: boolean, showSwitcher = true) {
+    const companion = findCompanionExe(installDir);
+    const launchEnv = companion
+        ? {
+            ...process.env,
+            DISCORD_LAUNCHER_PATH: companion,
+            DISCORD_LAUNCHER_INVOKED_AT_MS: String(Date.now()),
+        }
+        : process.env;
+
     const child = spawn(exePath, [], {
         cwd: installDir,
+        env: launchEnv,
         detached: true,
         stdio: "ignore",
     });
     child.unref();
 
-    if (showSwitcher) {
-        const companion = findCompanionExe(installDir);
-        if (companion) {
-            const switcher = spawn(companion, ["--switcher"], {
-                cwd: dirname(companion),
-                detached: true,
-                stdio: "ignore",
-            });
-            switcher.unref();
-        }
+    if (showSwitcher && companion) {
+        const trayHelper = spawn(companion, ["--tray"], {
+            cwd: dirname(companion),
+            detached: true,
+            stdio: "ignore",
+        });
+        trayHelper.unref();
     }
 
     if (closeDiscord) {
@@ -681,7 +693,7 @@ export async function launchPhoenix(
 export async function switchToCleanDiscord(_: IpcMainInvokeEvent, installDir?: string): Promise<void> {
     const companion = findCompanionExe(installDir ? resolveInstallDir(installDir) : undefined);
     if (!companion) {
-        throw new Error("VencordPhoenix.exe yardımcı uygulaması bulunamadı. Lütfen VencordPhoenix.exe ile kurulum yapın.");
+        throw new Error("ErlikDiscord.exe yardımcı uygulaması bulunamadı. Lütfen ErlikDiscord.exe ile kurulum yapın.");
     }
 
     const child = spawn(companion, ["--launch-clean"], {
@@ -699,7 +711,7 @@ export async function switchToCleanDiscord(_: IpcMainInvokeEvent, installDir?: s
 export async function openManagerApp(_: IpcMainInvokeEvent, installDir?: string): Promise<void> {
     const companion = findCompanionExe(installDir ? resolveInstallDir(installDir) : undefined);
     if (!companion) {
-        throw new Error("VencordPhoenix.exe bulunamadı.");
+        throw new Error("ErlikDiscord.exe bulunamadı.");
     }
 
     const child = spawn(companion, [], {

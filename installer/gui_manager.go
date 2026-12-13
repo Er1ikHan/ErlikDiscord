@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"runtime"
 	"syscall"
 	"unsafe"
 )
@@ -42,7 +43,7 @@ func getManagerButtonStyle(id uint32) (btnStyle, bool) {
 	switch id {
 	case idBtnInstall:
 		return btnStyle{
-			Text:   "Vencord + Phoenix Patcher Kur / Güncelle",
+			Text:   "ErlikDiscord (Vencord + Phoenix) Kur / Güncelle",
 			Bg:     rgb(88, 101, 242),
 			BgDown: rgb(71, 82, 196),
 			Fg:     rgb(255, 255, 255),
@@ -56,7 +57,7 @@ func getManagerButtonStyle(id uint32) (btnStyle, bool) {
 		}, true
 	case idBtnLaunchVencord:
 		return btnStyle{
-			Text:   "Vencord'u Başlat",
+			Text:   "ErlikDiscord (Vencord) Başlat",
 			Bg:     rgb(56, 58, 64),
 			BgDown: rgb(78, 80, 88),
 			Border: rgb(78, 80, 88),
@@ -64,7 +65,7 @@ func getManagerButtonStyle(id uint32) (btnStyle, bool) {
 		}, true
 	case idBtnLaunchPhoenix:
 		return btnStyle{
-			Text:   "Phoenix'i Başlat (+ Geçiş Çubuğu)",
+			Text:   "Discord Phoenix Başlat",
 			Bg:     rgb(36, 128, 70),
 			BgDown: rgb(26, 99, 52),
 			Fg:     rgb(255, 255, 255),
@@ -79,11 +80,11 @@ func (m *managerState) refreshStatus(statusMsg string) {
 	if st.DiscordFound {
 		mode := "Orijinal Temiz Discord"
 		if st.VencordInjected {
-			mode = "Vencord-Phoenix Enjekte Edili"
+			mode = "ErlikDiscord (Vencord) Enjekte Edili"
 		}
 		discordText = fmt.Sprintf("%s (%s)", mode, st.DiscordBranch)
 	}
-	phoenixText := "Kurulu Değil (Vencord > Deneyimler > Phoenix üzerinden kurulabilir)"
+	phoenixText := "Kurulu Değil (ErlikDiscord > Deneyimler > Phoenix üzerinden kurulabilir)"
 	if st.PhoenixInstalled {
 		ver := st.PhoenixVersion
 		if ver == "" {
@@ -140,19 +141,17 @@ func managerWndProc(hwnd uintptr, uMsg uint32, wParam, lParam uintptr) uintptr {
 		r := rect{0, 0, 560, 500}
 		procFillRect.Call(hdc, uintptr(unsafe.Pointer(&r)), mgr.bgBrushOrFallback())
 
-		// Draw top header title and subtitle
 		procSetBkMode.Call(hdc, transparentBk)
 		oldFont, _, _ := procSelectObject.Call(hdc, mgr.fontTitle)
 		procSetTextColor.Call(hdc, rgb(242, 243, 245))
 		titleR := rect{24, 20, 516, 52}
-		procDrawTextW.Call(hdc, uintptr(unsafe.Pointer(utf16Ptr("Vencord Phoenix Manager"))), ^uintptr(0), uintptr(unsafe.Pointer(&titleR)), dtLeft|dtSingleLine)
+		procDrawTextW.Call(hdc, uintptr(unsafe.Pointer(utf16Ptr("ErlikDiscord Manager"))), ^uintptr(0), uintptr(unsafe.Pointer(&titleR)), dtLeft|dtSingleLine)
 
 		procSelectObject.Call(hdc, mgr.fontReg)
 		procSetTextColor.Call(hdc, rgb(181, 186, 193))
 		subR := rect{24, 52, 516, 74}
-		procDrawTextW.Call(hdc, uintptr(unsafe.Pointer(utf16Ptr("Vencord, Discord Phoenix ve Orijinal Temiz Discord arasında tek tıkla geçiş"))), ^uintptr(0), uintptr(unsafe.Pointer(&subR)), dtLeft|dtSingleLine)
+		procDrawTextW.Call(hdc, uintptr(unsafe.Pointer(utf16Ptr("ErlikDiscord (Vencord), Discord Phoenix ve Orijinal Discord yöneticisi"))), ^uintptr(0), uintptr(unsafe.Pointer(&subR)), dtLeft|dtSingleLine)
 
-		// Status card background
 		cardR := rect{24, 86, 516, 152}
 		procFillRect.Call(hdc, uintptr(unsafe.Pointer(&cardR)), mgr.cardBrush)
 		borderBrush, _, _ := procCreateSolidBrush.Call(rgb(63, 65, 71))
@@ -190,7 +189,7 @@ func managerWndProc(hwnd uintptr, uMsg uint32, wParam, lParam uintptr) uintptr {
 		id := uint32(wParam & 0xFFFF)
 		switch id {
 		case idBtnInstall:
-			mgr.runTask("Vencord-Phoenix kuruluyor ve Discord başlatılıyor...", func() error {
+			mgr.runTask("ErlikDiscord kuruluyor ve Discord başlatılıyor...", func() error {
 				return InstallVencord(true)
 			})
 		case idBtnRestore:
@@ -200,12 +199,12 @@ func managerWndProc(hwnd uintptr, uMsg uint32, wParam, lParam uintptr) uintptr {
 				return RestoreCleanDiscord(removePhoenix, true)
 			})
 		case idBtnLaunchVencord:
-			mgr.runTask("Vencord başlatılıyor...", func() error {
+			mgr.runTask("ErlikDiscord (Vencord) başlatılıyor...", func() error {
 				return LaunchVencordDiscord()
 			})
 		case idBtnLaunchPhoenix:
-			mgr.runTask("Phoenix ve geçiş çubuğu başlatılıyor...", func() error {
-				return LaunchPhoenixWithSwitcher(true)
+			mgr.runTask("Discord Phoenix başlatılıyor...", func() error {
+				return LaunchPhoenixWithTray(true)
 			})
 		}
 
@@ -213,10 +212,14 @@ func managerWndProc(hwnd uintptr, uMsg uint32, wParam, lParam uintptr) uintptr {
 		mgr.busy = false
 		if mgr.lastErr != "" {
 			mgr.refreshStatus("Hata: " + mgr.lastErr)
-			messageBox(hwnd, "Vencord Phoenix Manager", mgr.lastErr, 0x10)
+			messageBox(hwnd, "ErlikDiscord Manager", mgr.lastErr, 0x10)
 		} else {
 			mgr.refreshStatus(mgr.lastMsg)
 		}
+		return 0
+
+	case wmClose:
+		procDestroyWindow.Call(hwnd)
 		return 0
 
 	case wmDestroy:
@@ -236,6 +239,9 @@ func (m *managerState) bgBrushOrFallback() uintptr {
 }
 
 func runManagerGUI() {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
 	setDPIAware()
 	hInst := getHInstance()
 
@@ -249,7 +255,7 @@ func runManagerGUI() {
 		fontTitle: createUIFont(-22, true),
 	}
 
-	className := utf16Ptr("VencordPhoenixManagerClass")
+	className := utf16Ptr("ErlikDiscordManagerClass")
 	cursor, _, _ := procLoadCursorW.Call(0, idcArrow)
 	icon, _, _ := procLoadIconW.Call(0, idiApplication)
 
@@ -275,7 +281,7 @@ func runManagerGUI() {
 	hwnd, _, _ := procCreateWindowExW.Call(
 		0,
 		uintptr(unsafe.Pointer(className)),
-		uintptr(unsafe.Pointer(utf16Ptr("Vencord Phoenix Manager"))),
+		uintptr(unsafe.Pointer(utf16Ptr("ErlikDiscord Manager"))),
 		style,
 		uintptr(posX), uintptr(posY), uintptr(winW), uintptr(winH),
 		0, 0, hInst, 0,
@@ -297,12 +303,12 @@ func runManagerGUI() {
 	}
 
 	mgr.lblStatus = createCtrl("STATIC", "", 0, 38, 98, 464, 44, idLblStatus, mgr.fontReg)
-	mgr.btnInstall = createCtrl("BUTTON", "Vencord + Phoenix Patcher Kur / Güncelle", wsTabStop|bsOwnerDraw, 24, 170, 492, 46, idBtnInstall, mgr.fontBold)
+	mgr.btnInstall = createCtrl("BUTTON", "ErlikDiscord (Vencord + Phoenix) Kur / Güncelle", wsTabStop|bsOwnerDraw, 24, 170, 492, 46, idBtnInstall, mgr.fontBold)
 	mgr.btnRestore = createCtrl("BUTTON", "Orijinal Temiz Discord'a Çevir (Tek Tık)", wsTabStop|bsOwnerDraw, 24, 228, 492, 46, idBtnRestore, mgr.fontBold)
-	mgr.chkRemovePhoenix = createCtrl("BUTTON", "Temizlerken indirilen Phoenix klasörünü de sil (%LOCALAPPDATA%\\VencordPhoenix)", wsTabStop|bsAutoCheckBox, 26, 282, 490, 24, idChkRemovePhoenix, mgr.fontReg)
-	mgr.btnLaunchVencord = createCtrl("BUTTON", "Vencord'u Başlat", wsTabStop|bsOwnerDraw, 24, 322, 238, 44, idBtnLaunchVencord, mgr.fontBold)
-	mgr.btnLaunchPhoenix = createCtrl("BUTTON", "Phoenix'i Başlat (+ Geçiş Çubuğu)", wsTabStop|bsOwnerDraw, 278, 322, 238, 44, idBtnLaunchPhoenix, mgr.fontBold)
-	mgr.lblLog = createCtrl("STATIC", "Hazır. Discord tek tıkla Vencord veya orijinal haline çevrilebilir.", 0, 24, 386, 492, 36, idLblLog, mgr.fontReg)
+	mgr.chkRemovePhoenix = createCtrl("BUTTON", "Temizlerken indirilen Phoenix klasörünü de sil", wsTabStop|bsAutoCheckBox, 26, 282, 490, 24, idChkRemovePhoenix, mgr.fontReg)
+	mgr.btnLaunchVencord = createCtrl("BUTTON", "ErlikDiscord (Vencord) Başlat", wsTabStop|bsOwnerDraw, 24, 322, 238, 44, idBtnLaunchVencord, mgr.fontBold)
+	mgr.btnLaunchPhoenix = createCtrl("BUTTON", "Discord Phoenix Başlat", wsTabStop|bsOwnerDraw, 278, 322, 238, 44, idBtnLaunchPhoenix, mgr.fontBold)
+	mgr.lblLog = createCtrl("STATIC", "Hazır. Tek tıkla ErlikDiscord kurabilir veya orijinal Discord'a dönebilirsiniz.", 0, 24, 386, 492, 36, idLblLog, mgr.fontReg)
 
 	mgr.refreshStatus("")
 	procShowWindow.Call(hwnd, swShow)
