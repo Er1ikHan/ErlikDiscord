@@ -1,0 +1,103 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+.vc-phoenix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.vc-phoenix-stat {
+    background: var(--background-secondary-alt, rgba(0, 0, 0, 0.16));
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.vc-phoenix-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.vc-phoenix-stat-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--header-primary);
+    overflow-wrap: anywhere;
+}
+
+.vc-phoenix-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--background-accent, rgba(88, 101, 242, 0.2));
+    color: var(--text-normal);
+}
+
+.vc-phoenix-badge-success {
+    background: rgba(35, 165, 90, 0.22);
+    color: #57f287;
+}
+
+.vc-phoenix-badge-warn {
+    background: rgba(240, 178, 50, 0.22);
+    color: #fee75c;
+}
+
+.vc-phoenix-progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--background-modifier-accent, rgba(255, 255, 255, 0.1));
+}
+
+.vc-phoenix-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f97316, #ef4444);
+    transition: width 160ms ease;
+}
+
+.vc-phoenix-path-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.vc-phoenix-path-box {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-family: var(--font-code, monospace);
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--input-background, rgba(0, 0, 0, 0.25));
+    color: var(--text-normal);
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+    overflow-wrap: anywhere;
+}
+
+.vc-phoenix-tool-block {
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vc-phoenix-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
