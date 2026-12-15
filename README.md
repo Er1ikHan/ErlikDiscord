@@ -1,69 +1,65 @@
 # ErlikDiscord
 
-**ErlikDiscord**; [Vendicated/Vencord](https://github.com/Vendicated/Vencord) ile [Vendicated/DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher) projelerini Windows üzerinde tek bir yerleşik eklenti (`PhoenixPatcher`) ve tek dosyalık yöneticide (`ErlikDiscord.exe`) birleştirir.
+[🇹🇷 Türkçe Açıklama](#turkce-aciklama)
+
+**ErlikDiscord** combines [Vendicated/Vencord](https://github.com/Vendicated/Vencord) and [Vendicated/DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher) on Windows into a single built-in plugin (`PhoenixPatcher`) and a standalone single-file manager (`ErlikDiscord.exe`).
 
 ---
 
-## Önemli Teknik Not (Vencord ve Discord Phoenix)
+## Important Technical Note (Vencord & Discord Phoenix)
 
-- **Standart Discord (Electron):** ErlikDiscord (`Vencord` + tüm eklentiler + `PhoenixPatcher`) burada çalışır.
-- **Discord Phoenix (`DiscordDevelopment.exe`):** Discord tarafından **Rust / GPUI** ile sıfırdan yazılmış tamamen farklı bir masaüstü istemcisidir (Electron/Chromium veya V8 içermez). Bu nedenle **Vencord JS eklentileri Phoenix içinde çalışmaz**; Phoenix'e geçildiğinde saf, hızlandırılmış Rust istemcisi (Experiments kilidi açık şekilde) çalışır.
-- İstediğiniz zaman **Phoenix Ayarları → Phoenix → Switch Back** üzerinden, **sağ alt sistem tepsisindeki (System Tray) ErlikDiscord simgesinden** veya **`ErlikDiscord.exe`** içinden tek tıkla ErlikDiscord'a (Vencord) ya da %100 temiz Orijinal Discord'a geri dönebilirsiniz.
-
----
-
-## Özellikler
-
-- **Tek Dosyalık Yönetici (`ErlikDiscord.exe`):**
-  - Bağımsız, kurulumsuz Windows uygulaması (`go build -trimpath`, sıfır harici bağımlılık).
-  - Derlenmiş Vencord paketini gömülü taşır; tek tıkla Discord'a kurar.
-  - Tek tıkla Discord'u `%100` temiz orijinal haline (`_app.asar` → `app.asar`) döndürür.
-- **Vencord İçinde Yerleşik `PhoenixPatcher` Eklentisi:**
-  - **Kullanıcı Ayarları → Deneyimler (Experiments) → Phoenix** sekmesi altında açılır (Deneyimler kapalıysa **Vencord Settings** altında görünür).
-  - Resmi Discord CDN'den en güncel Windows Phoenix (`x64` / `ARM64`) paketini indirir, SHA-256 doğrular, hesap kapısını ve (isteğe bağlı) **Experiments** ayarlarını patchler.
-  - Gelişmiş araçlar: Taşınabilir Patched `.zip` dışa aktarma, offline yerel `full.distro` patchleme, mevcut `.exe` Experiments patchleme (`.bak` yedeği ile).
-- **Phoenix'ten Sorunsuz Geri Geçiş:**
-  - **Ayarlar İçinden (`Switch Back`):** Phoenix başlatılırken `DISCORD_LAUNCHER_PATH` protokolü ile `ErlikDiscord.exe` bağlanır; Phoenix içinde Ayarlar → Phoenix → **Switch Back** yaptığınızda karşınıza tek tıkla **"ErlikDiscord (Vencord)'a Geç"** / **"Orijinal Temiz Discord'a Geç"** seçimi gelir.
-  - **Sistem Tepsisi (`--tray`):** Üstte ekranı kaplayan yüzen çubuk olmadan, sağ alt sistem tepsisinden tek tıkla geçiş yapmanızı sağlar.
+- **Standard Discord (Electron):** ErlikDiscord (`Vencord` + all plugins + `PhoenixPatcher`) runs here.
+- **Discord Phoenix (`DiscordDevelopment.exe`):** A completely separate desktop client rewritten by Discord from scratch in **Rust / GPUI** (no Electron/Chromium or V8). Therefore **Vencord JS plugins do not run inside Phoenix**; switching to Phoenix runs the pure native Rust client with Experiments unlocked.
+- Switch back anytime in one click to **ErlikDiscord (Vencord)** or **100% clean Original Discord** via **Phoenix Settings → Phoenix → Switch Back**, the **ErlikDiscord System Tray** icon, or **`ErlikDiscord.exe`**.
 
 ---
 
-## Hızlı Başlangıç
+## Features
 
-1. [Releases](../../releases) sayfasından **`ErlikDiscord.exe`** dosyasını indirin.
-2. Çalıştırın ve **"ErlikDiscord (Vencord + Phoenix) Kur / Güncelle"** butonuna tıklayın.
-   - Çekirdek dosyalar `%APPDATA%\ErlikDiscordCore\` klasörüne çıkarılır ve Discord otomatik açılır.
-3. Discord içinde **Kullanıcı Ayarları → Deneyimler → Phoenix** sekmesinden **"Phoenix'i Kur ve Başlat"** diyerek Phoenix'e geçin.
-4. Geri dönmek için Phoenix içinde **Ayarlar → Phoenix → Switch Back** kullanın, sağ alt sistem tepsisindeki **ErlikDiscord** simgesine tıklayın veya **`ErlikDiscord.exe`** dosyasını açın.
-
-### Tek Tıkla Orijinal Temiz Discord'a Dönme
-
-- `ErlikDiscord.exe` → **"Orijinal Temiz Discord'a Çevir (Tek Tık)"**
-- veya Vencord içinde **Ayarlar → Deneyimler → Phoenix → "Orijinal Temiz Discord'a Geç"**
+- **Single-File Manager (`ErlikDiscord.exe`):**
+  - Portable, dependency-free Windows utility (`go build -trimpath`).
+  - Bundles the compiled Vencord distribution and installs it into Discord in one click.
+  - Restores Discord to 100% clean stock state (`_app.asar` → `app.asar`) in one click.
+- **Built-in `PhoenixPatcher` Plugin inside Vencord:**
+  - Located under **User Settings → Experiments → Phoenix** (or **Vencord Settings** if Experiments is disabled).
+  - Downloads the latest official Windows Phoenix (`x64` / `ARM64`) build from Discord CDN, verifies SHA-256, and patches the account gate and optional **Experiments** flags.
+  - Advanced tools: Portable patched `.zip` export, offline local `full.distro` patching, and existing `.exe` Experiments patching (with `.bak` backup).
+- **Seamless Return from Phoenix:**
+  - **In-App (`Switch Back`):** Sets `DISCORD_LAUNCHER_PATH` to `ErlikDiscord.exe` on launch; clicking **Settings → Phoenix → Switch Back** opens a 1-click prompt to switch to **ErlikDiscord (Vencord)** or **Clean Original Discord**.
+  - **System Tray (`--tray`):** Lightweight tray icon for instant switching without floating overlay bars.
 
 ---
 
-## Komut Satırı Parametreleri (`ErlikDiscord.exe`)
+## Quick Start
 
-| Parametre | Açıklama |
+1. Download **`ErlikDiscord.exe`** from [Releases](../../releases).
+2. Run it and click **"ErlikDiscord (Vencord + Phoenix) Kur / Güncelle"**.
+   - Core files extract to `%APPDATA%\ErlikDiscordCore\` and Discord opens automatically.
+3. Open **User Settings → Experiments → Phoenix** inside Discord and click install & launch Phoenix.
+4. To switch back anytime, use **Settings → Phoenix → Switch Back**, the **System Tray** icon, or **`ErlikDiscord.exe`**.
+
+---
+
+## Command-Line Arguments (`ErlikDiscord.exe`)
+
+| Flag | Description |
 | --- | --- |
-| *(parametresiz)* | ErlikDiscord Yönetici penceresini açar |
-| `--install` | ErlikDiscord'u Discord'a kurar ve başlatır |
-| `--restore` | Discord'u orijinal temiz haline döndürür ve başlatır |
-| `--restore-all` | Discord'u temizler ve indirilen Phoenix klasörünü de siler |
-| `--launch-vencord` | Phoenix'i kapatıp ErlikDiscord (Vencord)'u başlatır |
-| `--launch-clean` | Temiz orijinal Discord'u başlatır |
-| `--launch-phoenix` | Kurulu Discord Phoenix'i başlatır |
-| `--tray` | Sistem tepsisi hızlı geçiş yardımcısını başlatır |
-| `--distribution=app` | Phoenix içinden "Switch Back" tetiklendiğinde geçiş penceresini açar |
-| `--no-launch` | `--install` / `--restore` sonrası Discord'u otomatik başlatmaz |
+| *(no args)* | Opens the ErlikDiscord Manager window |
+| `--install` | Installs ErlikDiscord into Discord and launches |
+| `--restore` | Restores clean original Discord and launches |
+| `--restore-all` | Restores clean Discord and removes downloaded Phoenix files |
+| `--launch-vencord` | Closes Phoenix and launches ErlikDiscord (Vencord) |
+| `--launch-clean` | Launches clean original Discord |
+| `--launch-phoenix` | Launches installed Discord Phoenix |
+| `--tray` | Starts the System Tray quick-switcher |
+| `--distribution=app` | Opens the switcher dialog when triggered by Phoenix Switch Back |
+| `--no-launch` | Skips auto-launching Discord after `--install` / `--restore` |
 
 ---
 
-## Kaynaktan Derleme
+## Building from Source
 
-### Gereksinimler
-- **Node.js** 22+ ve **Corepack (`pnpm`)**
+- **Node.js** 22+ & **Corepack (`pnpm`)**
 - **Go** 1.24+
 
 ```powershell
@@ -71,11 +67,29 @@ corepack pnpm install
 .\scripts\buildRelease.ps1
 ```
 
-Çıktı: `release\ErlikDiscord.exe` (kaynak haritası `.map` dosyaları ve yerel makine yolları `.exe` içine gömülmez).
+Output: `release\ErlikDiscord.exe` (without source maps or local machine paths embedded).
 
 ---
 
-## Lisans ve Üçüncü Taraf Bildirimleri
+## License & Third-Party Notices
 
-- Kök depo [MIT License](LICENSE) ile lisanslanmıştır.
-- İçerdiği upstream kodların lisansları (`GPL-3.0-or-later` ve `ISC`) [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasında yer alır.
+- Root repository is licensed under the [MIT License](LICENSE).
+- Upstream components (`GPL-3.0-or-later` and `ISC`) are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+<a id="turkce-aciklama"></a>
+## 🇹🇷 Türkçe Açıklama
+
+**ErlikDiscord**; [Vendicated/Vencord](https://github.com/Vendicated/Vencord) ile [Vendicated/DiscordPhoenixPatcher](https://github.com/Vendicated/DiscordPhoenixPatcher) projelerini Windows üzerinde tek bir yerleşik eklenti (`PhoenixPatcher`) ve tek dosyalık yöneticide (`ErlikDiscord.exe`) birleştirir.
+
+### Önemli Teknik Not (Vencord ve Discord Phoenix)
+- **Standart Discord (Electron):** ErlikDiscord (`Vencord` + tüm eklentiler + `PhoenixPatcher`) burada çalışır.
+- **Discord Phoenix (`DiscordDevelopment.exe`):** Discord tarafından **Rust / GPUI** ile sıfırdan yazılmış ayrı istemcidir (V8/Electron içermez, bu nedenle JS eklentileri çalışmaz).
+- İstediğiniz zaman **Phoenix Ayarları → Phoenix → Switch Back**, **sistem tepsisi (System Tray)** simgesi veya **`ErlikDiscord.exe`** üzerinden tek tıkla **ErlikDiscord (Vencord)** veya **%100 temiz Orijinal Discord**'a dönebilirsiniz.
+
+### Özellikler & Hızlı Başlangıç
+- **Tek Dosyalık Yönetici (`ErlikDiscord.exe`):** Bağımlılıksız Go uygulaması (`go build -trimpath`); tek tıkla kurulum ve tek tıkla temiz (`_app.asar` → `app.asar`) geri yükleme.
+- **Yerleşik `PhoenixPatcher`:** **Kullanıcı Ayarları → Deneyimler (Experiments) → Phoenix** altından resmi CDN'den en güncel Phoenix sürümünü SHA-256 doğrulamalı indirir ve patchler (taşınabilir `.zip`, offline `full.distro`, `.bak` yedekli `.exe` patchleme).
+- **Komut Satırı Parametreleri:** `--install`, `--restore`, `--restore-all`, `--launch-vencord`, `--launch-clean`, `--launch-phoenix`, `--tray`, `--distribution=app`, `--no-launch`.
+- **Kaynaktan Derleme:** `corepack pnpm install` ardından `.\scripts\buildRelease.ps1` → `release\ErlikDiscord.exe`.
